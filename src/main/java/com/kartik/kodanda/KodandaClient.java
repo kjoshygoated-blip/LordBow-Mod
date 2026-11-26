@@ -39,7 +39,7 @@ public class KodandaClient {
             var bow = ModItems.KODANDA_BOW.get();
             ItemProperties.register(bow, ResourceLocation.withDefaultNamespace("pull"), (stack, level, entity, seed) -> {
                 if (entity == null || entity.getUseItem() != stack) return 0f;
-                return (stack.getUseDuration() - entity.getUseItemRemainingTicks()) / 20f;
+                return (stack.getUseDuration(entity) - entity.getUseItemRemainingTicks()) / 20f;
             });
             ItemProperties.register(bow, ResourceLocation.withDefaultNamespace("pulling"), (stack, level, entity, seed) ->
                     entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1f : 0f);
