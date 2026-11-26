@@ -66,7 +66,7 @@ public class KodandaBowItem extends Item {
     }
 
     @Override
-    public int getUseDuration(ItemStack stack) {
+    public int getUseDuration(ItemStack stack, LivingEntity entity) {
         return 72000;
     }
 
@@ -75,7 +75,7 @@ public class KodandaBowItem extends Item {
     public void onUseTick(Level level, LivingEntity living, ItemStack stack, int remaining) {
         if (level.isClientSide || !(living instanceof ServerPlayer p)) return;
         if (getKind(stack) != ArrowKind.FLYING) return;
-        int used = getUseDuration(stack) - remaining;
+        int used = getUseDuration(stack, living) - remaining;
         if (used > MAX_FLY_TICKS) {
             p.stopUsingItem();
             return;
@@ -101,7 +101,7 @@ public class KodandaBowItem extends Item {
             Astras.disableFlight(p);
             return;
         }
-        int charge = getUseDuration(stack) - timeLeft;
+        int charge = getUseDuration(stack, living) - timeLeft;
         if (charge < 6) return;
         float power = Math.min(charge / 15f, 1f);
         KodandaArrowEntity arrow = new KodandaArrowEntity(level, p, kind, false);
